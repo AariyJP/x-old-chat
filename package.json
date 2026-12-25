@@ -1,37 +1,36 @@
 {
   "name": "x-old-chat",
-  "displayName": "X Chat (Old)",
-  "version": "0.0.4",
-  "description": "Xの旧メッセージ機能を復活させるChromiumベースブラウザ向け拡張機能",
+  "type": "module",
+  "displayName": "X Chat Privacy",
+  "version": "0.0.6",
+  "description": "Xチャットの入力中通知と既読通知の送信を防ぐChromium向け拡張機能",
   "author": "AariyJP",
-  "scripts": {
-    "dev": "plasmo dev",
-    "build": "plasmo build",
-    "package": "plasmo package",
-    "typecheck": "tsc --noEmit"
+  "manifest": {
+    "content_scripts": [
+      {
+        "matches": [
+          "https://x.com/*"
+        ],
+        "js": [
+          "privacy.js"
+        ],
+        "run_at": "document_start",
+        "world": "MAIN"
+      }
+    ]
   },
-  "dependencies": {
-    "@xdevplatform/chat-xdk": "0.7.2",
-    "class-variance-authority": "^0.7.1",
-    "clsx": "^2.1.1",
-    "input-otp": "1.5.0",
-    "juicebox-sdk": "0.3.7",
-    "lucide-react": "^0.460.0",
-    "plasmo": "0.90.5",
-    "react": "18.2.0",
-    "react-dom": "18.2.0",
-    "tailwind-merge": "^3.6.0"
+  "scripts": {
+    "dev": "node scripts/build.mjs --watch",
+    "build": "node scripts/build.mjs",
+    "package": "node scripts/build.mjs --package",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs"
   },
   "devDependencies": {
-    "@types/chrome": "0.2.2",
     "@types/node": "24.13.2",
-    "@types/react": "18.2.0",
-    "@types/react-dom": "18.2.0",
-    "autoprefixer": "^10.5.4",
-    "postcss": "^8.5.20",
-    "postcss-rem-to-responsive-pixel": "^7.0.9",
+    "esbuild": "0.18.20",
+    "fflate": "0.8.2",
     "prettier": "3.9.4",
-    "tailwindcss": "3.4.17",
     "typescript": "5.3.3"
   }
 }
