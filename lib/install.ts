@@ -3,6 +3,9 @@ import {
   isReadReceiptEndpoint,
   isTypingFrame
 } from "./privacy.ts"
+import { installReadStateGuard } from "./read-state.ts"
+
+if (typeof document !== "undefined") installReadStateGuard()
 
 const send = WebSocket.prototype.send
 

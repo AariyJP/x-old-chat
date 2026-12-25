@@ -2,7 +2,7 @@
   "name": "x-old-chat",
   "type": "module",
   "displayName": "X Chat Privacy",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "description": "Xチャットの入力中通知と既読通知の送信を防ぐChromium向け拡張機能",
   "author": "AariyJP",
   "manifest": {
